@@ -23,7 +23,7 @@ jobs:
         if: env.SA != ''
       - uses: actions/setup-node@v4
         if: env.SA != ''
-        with: { node-version: 20 }
+        with: { node-version: 22 }
       - name: Firebase Hosting'e yayınla
         if: env.SA != ''
         run: |
