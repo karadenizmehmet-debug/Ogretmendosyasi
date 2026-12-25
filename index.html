@@ -225,6 +225,40 @@ html[data-theme="dark"] .modal { background: rgba(0,0,0,.65); }
   color: #fff; background: var(--tab); opacity: .8; transform: translateX(calc(var(--tx) * -1)); transition: transform .2s, opacity .2s; box-shadow: 2px 1px 3px rgba(0,0,0,.2); }
 .tabs button:hover { opacity: 1; transform: translateX(calc(var(--tx) * -.5)); }
 .tabs button.active { opacity: 1; transform: translateX(0); }
+/* ===== iPhone tarzı görünüm: mavi klasör · Mehmet Karadeniz, 2026-2027 =====
+   Yalnız görünüm katmanı; yukarıdaki kuralları ezer, işlevlere dokunmaz. */
+:root { --desk:#e9edf4; --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Roboto,"Segoe UI",system-ui,sans-serif; --board:#1e86f0; --board-edge:#0b62c4; }
+html[data-theme="dark"] { --desk:#07090d; --paper:#1a1d24; --rule:#2e323c; --navy:#7db8ff; --board:#1668c4; --board-edge:#0b4486; }
+body { background:linear-gradient(180deg,#d3e4fb 0,#eef1f6 60%); }
+html[data-theme="dark"] body { background:linear-gradient(180deg,#0d2038 0,#07090d 60%); }
+/* İmza: mavi iPhone klasörü */
+.board { border-radius:14px 26px 26px 14px; background:linear-gradient(90deg,var(--board-edge) 0,var(--board-edge) var(--sp),rgba(255,255,255,.22) calc(var(--sp) + 1px),transparent calc(var(--sp) + 3px)),linear-gradient(160deg,#57aeff,var(--board) 60%); box-shadow:0 26px 54px -20px rgba(5,60,140,.55); }
+.board::after { text-transform:none; letter-spacing:.04em; font-weight:600; color:rgba(255,255,255,.85); }
+.page, .stack { border-radius:10px; }
+.tabs { gap:4px; } .tabs button { border-radius:0 10px 10px 0; box-shadow:none; opacity:.92; }
+.gate { background:none; flex-direction:column; }
+.gate form { width:min(390px,100%); background:var(--paper); border-radius:34px; padding:118px 24px 26px; gap:12px; font-size:16px; text-align:center; position:relative; box-shadow:0 34px 70px -34px rgba(5,60,140,.6); }
+.gate form::before { content:""; position:absolute; left:50%; top:-38px; width:154px; height:126px; transform:translateX(-50%); background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 154 126'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%236fbcff'/%3E%3Cstop offset='1' stop-color='%231e86f0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M8 26a14 14 0 0 1 14-14h34c5 0 8 2 11 6l5 6h60a14 14 0 0 1 14 14v68H8z' fill='%230b62c4'/%3E%3Crect x='22' y='24' width='110' height='70' rx='6' fill='%23fff'/%3E%3Cpath d='M34 40h60M34 52h44' stroke='%23b9cbe2' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M4 58a10 10 0 0 1 10-10h126a10 10 0 0 1 10 10l-5 50a14 14 0 0 1-14 12H23a14 14 0 0 1-14-12z' fill='url(%23a)'/%3E%3C/svg%3E") center/contain no-repeat; }
+.gate .gt, .modal .gt { font-family:var(--sans); font-size:29px; font-weight:800; letter-spacing:-.9px; color:var(--ink); }
+.gate .gs { font-size:15px; line-height:1.45; margin-bottom:10px; }
+.gate input, .modal input { border:0; border-radius:16px; background:var(--tint); padding:15px 16px; font-size:17px; }
+.gate .btn, .modal .btn { border:0; background:#0b6bd6; color:#fff; border-radius:999px; padding:15px 20px; font-size:17px; font-weight:600; margin-top:4px; }
+.gate .err { font-size:14px; }
+.gate .temaBtn, .gate .paylasBtn { width:40px; height:40px; padding:0; border:0; background:rgba(255,255,255,.66); color:#0b4a94; }
+html[data-theme="dark"] .gate .temaBtn, html[data-theme="dark"] .gate .paylasBtn { background:rgba(255,255,255,.14); color:#fff; }
+.temaBtn{font-size:0!important;position:relative}.temaBtn::before{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;background:currentColor;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z%22/%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z%22/%3E%3C/svg%3E') center/contain no-repeat}
+html[data-theme="dark"] .temaBtn{font-size:0!important;position:relative}html[data-theme="dark"] .temaBtn::before{content:"";position:absolute;inset:0;margin:auto;width:19px;height:19px;background:currentColor;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%224%22/%3E%3Cpath d=%22M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4%22/%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%224%22/%3E%3Cpath d=%22M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4%22/%3E%3C/svg%3E') center/contain no-repeat}
+.temaBtn, .paylasBtn { display:inline-grid; place-items:center; } .paylasBtn svg { width:18px; height:18px; }
+.modal { background:rgba(5,15,35,.4); } .modal form { border-radius:32px; padding:26px 22px; font-size:16px; }
+.bar { left:50%; right:auto; transform:translateX(-50%); bottom:calc(12px + env(safe-area-inset-bottom)); width:max-content; max-width:calc(100% - 20px); padding:5px; gap:2px; border-radius:999px; font-size:15px; background:rgba(255,255,255,.76); -webkit-backdrop-filter:blur(24px) saturate(1.8); backdrop-filter:blur(24px) saturate(1.8); box-shadow:0 12px 30px -10px rgba(5,50,120,.5),inset 0 0 0 .5px rgba(255,255,255,.9); }
+html[data-theme="dark"] .bar { background:rgba(46,50,60,.8); box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18); }
+.bar button, .bar .count, .bar .vtag, html[data-theme="dark"] .bar button, html[data-theme="dark"] .bar .count, html[data-theme="dark"] .bar .vtag { border:0; background:none; box-shadow:none; height:42px; padding:0 13px; color:var(--navy); }
+.bar .count { color:var(--ink); font-weight:600; } .bar .vtag { display:grid; place-items:center; color:var(--muted); font-size:13px; }
+.bar button:not(:disabled):hover { background:rgba(11,107,214,.12); }
+@media (max-width:520px) { .bar .vtag { display:none; } }
+.gate { background:linear-gradient(180deg,#d3e4fb 0,#eef1f6 60%); } html[data-theme="dark"] .gate { background:linear-gradient(180deg,#0d2038 0,#07090d 60%); }
+.bar .temaBtn { width:42px; padding:0; }
+@media (max-width:520px) { .bar button, .bar .count, html[data-theme="dark"] .bar button, html[data-theme="dark"] .bar .count { padding:0 10px; min-width:0; } .bar .temaBtn { width:38px; padding:0; } }
 </style>
 </head>
 <body class="locked">
@@ -621,7 +655,7 @@ html[data-theme="dark"] .modal { background: rgba(0,0,0,.65); }
       { id: 'sertifikalar', label: 'Hizmet İçi Eğitim Belgeleri ve Sertifikalar' },
       { id: 'resmi-yazilar', label: 'Resmî Yazışmalar' } ] }
   ];
-  const VERSION = '1.11'; // düzeltme +0.0.1 (1.9.1), yeni özellik +0.1 (1.10)
+  const VERSION = '1.12'; // düzeltme +0.0.1 (1.9.1), yeni özellik +0.1 (1.10)
   const TAB = ['Resmî', 'Takvim', 'Program', 'Planlar', 'Kurullar', 'Ölçme', 'Öğrenci', 'BT Sınıfı', 'Etik', 'Etkinlik', 'YOS', 'Kulüp', 'İdari'];
   const TABC = ['#b1222d', '#2f6b4f', '#1f5f8b', '#b0742a', '#5a4b8c', '#8a3b5c', '#2d6e6e', '#5e6877', '#9a4a1f', '#3f6a2a', '#1f3a5f', '#7a5a1e', '#4a5568'];
     document.querySelectorAll('.ver').forEach(e => { e.textContent = 'v' + VERSION; });
